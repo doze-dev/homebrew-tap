@@ -1,5 +1,8 @@
 # doze Homebrew tap
 
+> [!WARNING]
+> **Still in active development.** This project is not cleared for use yet. Expect breaking changes, and do not rely on it for real work.
+
 ```sh
 brew install doze-dev/tap/doze
 ```
