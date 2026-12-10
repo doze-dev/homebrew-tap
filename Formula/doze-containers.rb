@@ -5,9 +5,9 @@
 class DozeContainers < Formula
   desc "Docker-compatible container engine that sleeps until it is used"
   homepage "https://github.com/doze-dev/doze-containers"
-  url "https://github.com/doze-dev/doze-containers/releases/download/engine/v0.1.3/doze-containers-0.1.3-darwin-arm64.tar.gz"
-  version "0.1.3"
-  sha256 "f4173cec4350e2db6137c905ebf183c11e0f85901f35302fd4528dc474f51f3b"
+  url "https://github.com/doze-dev/doze-containers/releases/download/engine/v0.1.4/doze-containers-0.1.4-darwin-arm64.tar.gz"
+  version "0.1.4"
+  sha256 "368c70a601c6518826be8a30971c49287bcd47efa0f4a7e1b2ac6244342c3f6e"
   license "Apache-2.0"
 
   depends_on arch: :arm64
