@@ -5,9 +5,9 @@
 class DozeContainers < Formula
   desc "Docker-compatible container engine that sleeps until it is used"
   homepage "https://github.com/doze-dev/doze-containers"
-  url "https://github.com/doze-dev/doze-containers/releases/download/engine/v0.1.4/doze-containers-0.1.4-darwin-arm64.tar.gz"
-  version "0.1.4"
-  sha256 "368c70a601c6518826be8a30971c49287bcd47efa0f4a7e1b2ac6244342c3f6e"
+  url "https://github.com/doze-dev/doze-containers/releases/download/engine/v0.1.8/doze-containers-0.1.8-darwin-arm64.tar.gz"
+  version "0.1.8"
+  sha256 "643fb393503b3aadc6f75c79d8deb631bee25877bd4502eac01d05db79c639ef"
   license "Apache-2.0"
 
   depends_on arch: :arm64
@@ -23,10 +23,10 @@ class DozeContainers < Formula
 
   def caveats
     <<~EOS
-      Run `dzc install` once: it puts a per-user launchd job in place (no password) that starts the
-      engine on the first docker command and lets it sleep when idle. Then `eval "$(dzc shell-init)"`
-      points your own docker at it, `dzc` lists your containers and `dzc doctor` checks this Mac.
-      After `brew upgrade`, `dzc install` again moves to the new engine (when no container runs).
+      Type `dzc`: the first time, it sets the engine up for you (a per-user launchd job, no password)
+      that starts it when something connects and lets it sleep when idle. Then
+      `eval "$(dzc shell-init)"` points your own docker at it, and `dzc doctor` checks this Mac.
+      After `brew upgrade`, `dzc install` moves to the new engine (when no container runs).
       Before `brew uninstall`, `dzc uninstall` removes the job (your images and volumes stay).
     EOS
   end
