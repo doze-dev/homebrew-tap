@@ -5,9 +5,9 @@
 class DozeContainers < Formula
   desc "Docker-compatible container engine that sleeps until it is used"
   homepage "https://github.com/doze-dev/doze-containers"
-  url "https://github.com/doze-dev/doze-containers/releases/download/engine/v0.1.4/doze-containers-0.1.4-darwin-arm64.tar.gz"
-  version "0.1.4"
-  sha256 "368c70a601c6518826be8a30971c49287bcd47efa0f4a7e1b2ac6244342c3f6e"
+  url "https://github.com/doze-dev/doze-containers/releases/download/engine/v0.1.11/doze-containers-0.1.11-darwin-arm64.tar.gz"
+  version "0.1.11"
+  sha256 "7ae0b0849ee29fd28605abea4e9892dc9343aa27e6bfaeeac1fa55e290a8f16d"
   license "Apache-2.0"
 
   depends_on arch: :arm64
@@ -23,10 +23,10 @@ class DozeContainers < Formula
 
   def caveats
     <<~EOS
-      Run `dzc install` once: it puts a per-user launchd job in place (no password) that starts the
-      engine on the first docker command and lets it sleep when idle. Then `eval "$(dzc shell-init)"`
-      points your own docker at it, `dzc` lists your containers and `dzc doctor` checks this Mac.
-      After `brew upgrade`, `dzc install` again moves to the new engine (when no container runs).
+      Type `dzc`: the first time, it sets the engine up for you (a per-user launchd job, no password)
+      that starts it when something connects and lets it sleep when idle. Then
+      `eval "$(dzc shell-init)"` points your own docker at it, and `dzc doctor` checks this Mac.
+      After `brew upgrade`, `dzc install` moves to the new engine (when no container runs).
       Before `brew uninstall`, `dzc uninstall` removes the job (your images and volumes stay).
     EOS
   end
@@ -34,7 +34,7 @@ class DozeContainers < Formula
   test do
     engine = libexec/"doze-containers"
     assert_path_exists engine/"manifest.json"
-    assert_match "doze-containersd #{version}", shell_output("#{engine}/doze-containersd --version")
+    assert_match "doze-containerd #{version}", shell_output("#{engine}/doze-containerd --version")
     assert_match "\"engine\": \"#{version}\"", (engine/"manifest.json").read
     assert_equal "dzc #{version}\n", shell_output("#{bin}/dzc --version")
   end
