@@ -2,25 +2,25 @@
 class DozeBroker < Formula
   desc "Kafka-compatible broker in one small program, for development"
   homepage "https://doze-dev.com"
-  version "0.2.11"
+  version "0.2.13"
   license "Apache-2.0"
 
   on_macos do
     depends_on arch: :arm64
     on_arm do
       url "https://github.com/doze-dev/doze-broker/releases/download/module/kafka/v#{version}/doze-broker_#{version}_darwin_arm64.tar.gz"
-      sha256 "fb1613606cb807f971e385e7d21a2b8e505437251d0b395a1e00c9126d7933fe"
+      sha256 "e0c225c5dcc61064ccf99970e4ebb295e54136b4fcfd764eb67ab3976c948213"
     end
   end
 
   on_linux do
     on_intel do
       url "https://github.com/doze-dev/doze-broker/releases/download/module/kafka/v#{version}/doze-broker_#{version}_linux_amd64.tar.gz"
-      sha256 "9434f524cf5bd1ed84a0d8107d3e04b27f07e10ce0bda96611de6aa3021c34ea"
+      sha256 "7ea4ed38e9ce13408ad11f5881bd9be619d31e38b34f33bb51d466b881277548"
     end
     on_arm do
       url "https://github.com/doze-dev/doze-broker/releases/download/module/kafka/v#{version}/doze-broker_#{version}_linux_arm64.tar.gz"
-      sha256 "b9ab793e3ab421f6e116c4e7dc51f7df35666ceb587c1b282d312442e17f865e"
+      sha256 "b4a549c0ebeca276db7bee363cd0b7913be3c25d9eb2d7a37a055d9048ba23cb"
     end
   end
 
